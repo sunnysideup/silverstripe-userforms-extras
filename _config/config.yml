@@ -1,1 +1,47 @@
-# see https://docs.silverstripe.org/en/developer_guides/configuration/configuration/
+---
+Name: userforms-extras
+---
+SilverStripe\UserForms\Control\UserDefinedFormController:
+  extensions:
+    - Sunnysideup\UserformsExtras\Extensions\ControllerExtension
+
+SilverStripe\UserForms\Model\Submission\SubmittedFormField:
+  extensions:
+    - Sunnysideup\UserformsExtras\Extensions\SubmittedFieldExtension
+
+SilverStripe\UserForms\Model\EditableCustomRule:
+  extensions:
+    - Sunnysideup\UserformsExtras\Extensions\CustomRuleExtension
+
+SilverStripe\UserForms\Model\EditableFormField:
+  extensions:
+    - Sunnysideup\UserformsExtras\Extensions\EditableFieldExtension
+
+SilverStripe\UserForms\Model\EditableFormField\EditableCountryDropdownField:
+  extensions:
+    - Sunnysideup\UserformsExtras\Extensions\CountryFieldExtension
+
+# Not offered in "Add field": it lists the names of members publicly and is easy to misconfigure.
+# Set to false to offer it again. Existing fields keep working.
+SilverStripe\UserForms\Model\EditableFormField\EditableMemberListField:
+  hidden: true
+
+SilverStripe\Admin\LeftAndMain:
+  extra_requirements_javascript:
+    - 'sunnysideup/userforms-extras:client/javascript/userforms-extras-cms.js'
+---
+Name: userforms-extras-altcha
+Only:
+  classexists: 'Atwx\SilverstripeAltchaSpamprotection\Forms\AltchaField'
+---
+# The default of 20 seconds is too short to fill in a form.
+Atwx\SilverstripeAltchaSpamprotection\Forms\AltchaField:
+  expires_interval: 'PT10M'
+---
+Name: userforms-extras-webpack
+Only:
+  classexists: 'Sunnysideup\WebpackRequirementsBackend\View\RequirementsBackendForWebpack'
+---
+Sunnysideup\WebpackRequirementsBackend\View\RequirementsBackendForWebpack:
+  files_starts_with_ignore:
+    - 'vendor/sunnysideup/userforms-extras'

@@ -1,61 +1,33 @@
-# Silverstripe Userform Fixes
+# Userforms Extras
 
-[![Build Status](https://travis-ci.org/sunnysideup/silverstripe-userforms-extras.svg?branch=master)](https://travis-ci.org/sunnysideup/silverstripe-userforms-extras)
-[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/sunnysideup/silverstripe-userforms-extras/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/sunnysideup/silverstripe-userforms-extras/?branch=master)
-[![codecov.io](https://codecov.io/github/sunnysideup/silverstripe-userforms-extras/coverage.svg?branch=master)](https://codecov.io/github/sunnysideup/silverstripe-userforms-extras?branch=master)
+Fixes and small improvements for `silverstripe/userforms` (Silverstripe 6). It works for User Defined Form pages and for form content blocks. Install it and run `dev/build flush=1`; no code changes are needed.
 
-[![Latest Stable Version](https://poser.pugx.org/sunnysideup/userforms-extras/version)](https://packagist.org/packages/sunnysideup/userforms-extras)
-[![License](https://poser.pugx.org/sunnysideup/userforms-extras/license)](https://packagist.org/packages/sunnysideup/userforms-extras)
-[![Monthly Downloads](https://poser.pugx.org/sunnysideup/userforms-extras/d/monthly)](https://packagist.org/packages/sunnysideup/userforms-extras)
+## What it does
 
-## Documentation
+**For visitors**
 
--   [Developer Docs](docs/en/INDEX.md)
--   [User Guide](docs/en/userguide.md)
--   [API Docs](http://docs.ssmods.com/sunnysideup/userforms-extras/classes.xhtml)
+- Spam widgets with an unnamed checkbox (e.g. Altcha) no longer crash form validation, which stopped "Next" and skipped checks on submit.
+- "Next" and "Submit" scroll to the first error.
+- After submitting, the page leaves room above the thank-you message, so fixed banners do not cover it.
+- Display rules also apply to values that are already filled in when the page loads.
 
-## Requirements
+**Saved and emailed answers**
 
-See [composer.json](composer.json) for details.
+- Answers to questions hidden by display rules (also inside a hidden page or field group) are not saved, and hidden uploads are deleted and not emailed.
+- A Member List Field without a group no longer stops the form being submitted.
 
-### Suggested modules
+**In the CMS**
 
-See [composer.json](composer.json) for details.
+- Display rules: you can type the label ("Germany") and the stored value ("de") is saved. Existing rules are converted when they are next saved.
+- "Add" puts new options and display rules at the bottom.
+- "Member List Field" is no longer offered when adding fields.
 
-## Installation
+## Configuration
 
-```shell
-composer require sunnysideup/userforms-extras
-```
+See `_config/userforms-extras.yml.example`.
 
-### Configuration
+## Good to know
 
-In the `_config` folder you will find the `userforms-extras.yml.example`
-file that shows options for the configuration of this module.
-
-We recommend that you:
-
-1. copy these `userforms-extras.yml.example` files into your
-   `app/_config` folder (where available - otherwise search for `private static $` in the module to see what can be configured)
-2. remove the .example extension,
-3. delete the lines you do not care about, and
-4. adjust the configurations that you would like to use.
-
-## Contributing
-
-We welcome any contributions.
-See [CONTRIBUTING.md](CONTRIBUTING.md) for more details.
-
-## Paid assistance
-
-You can pay us to create an improved / adapted version of this module for your own projects.
-Please contact us if you like to find out more: [www.sunnysideup.co.nz](https://www.sunnysideup.co.nz).
-For example, we can write tests for this module.
-
-## Author
-
-Sunny Side Up Ltd.
-
-## Looking for Silverstripe Modules?
-
-To find other modules, please visit [ssmods.com](https://ssmods.com/).
+- The Altcha expiry is raised from 20 seconds to 10 minutes. A solved challenge can be re-used until it expires.
+- Altcha only works on `https://` (or `localhost`). On plain `http://` it stays on "Verifying...".
+- Where the webpack requirements backend adds integrity hashes, run `dev/build` after changing the JavaScript, or the browser blocks the file.

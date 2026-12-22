@@ -1,1 +1,14 @@
+---
+Name: myuserformsextras
+---
+# pre-select a country (code) when the field has no default and no empty option
+SilverStripe\UserForms\Model\EditableFormField\EditableCountryDropdownField:
+  default_country: 'nz'
 
+# false = keep answers to hidden questions
+SilverStripe\UserForms\Model\Submission\SubmittedFormField:
+  clear_hidden_answers: true
+
+# false = offer "Member List Field" when adding fields
+SilverStripe\UserForms\Model\EditableFormField\EditableMemberListField:
+  hidden: true
